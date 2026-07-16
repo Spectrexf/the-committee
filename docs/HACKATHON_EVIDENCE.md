@@ -7,7 +7,7 @@ Complete this document truthfully before submitting. It is a checklist and evide
 - Devpost project URL: `<PASTE_AFTER_CREATING_DRAFT>`
 - Repository URL: `<PASTE_PUBLIC_OR_SHARED_PRIVATE_REPOSITORY_URL>`
 - Final commit SHA: `<PASTE_FINAL_COMMIT_SHA>`
-- Public YouTube URL: `<PASTE_PUBLIC_YOUTUBE_URL>`
+- Public YouTube URL: `https://youtu.be/DPfv5QaqeKM`
 - Public demo URL: `<PASTE_PUBLIC_DEMO_URL>`
 - Primary category: `Apps for Your Life`
 

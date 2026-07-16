@@ -86,7 +86,7 @@ Explainability needs product constraints, not just a polished chart. Provenance,
 ## Links to complete before submission
 
 - Public demo: `<YOUR_PUBLIC_DEMO_URL>`
-- YouTube demo video: `<YOUR_PUBLIC_YOUTUBE_URL>`
+- YouTube demo video: `https://youtu.be/DPfv5QaqeKM`
 - Repository: `<YOUR_REPOSITORY_URL>`
 - Codex `/feedback` Session ID: `<YOUR_CODEX_SESSION_ID>`
 
