@@ -1,0 +1,8 @@
+node_modules/
+.git/
+.env
+.env.local
+npm-debug.log*
+outputs/
+coverage/
+README.md

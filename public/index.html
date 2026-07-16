@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panel público de paper trading y rendimiento del comité de inversión simulado The Committee.">
+  <title data-i18n="documentTitle">The Committee · Intelligence Terminal</title>
+  <link rel="stylesheet" href="/styles.css?v=20260715-quiet-damask4">
+</head>
+<body>
+  <a class="skip-link" href="#overview" data-i18n="skipToContent">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-content">
+      <div class="brand-row">
+        <div class="brand-lockup">
+          <div class="committee-seal" aria-hidden="true"><span>TC</span><small>EST. 2026</small></div>
+          <div>
+          <p class="eyebrow" data-i18n="headerEyebrow">INTELIGENCIA DE MERCADO MULTI-AGENTE</p>
+          <h1>The Committee</h1>
+          <p class="subtitle" data-i18n="subtitle">Una consola de decisiones simuladas con riesgo controlado y aprendizaje verificable.</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="capital-inscription" data-i18n="capitalInscription">CAPITAL SIMULADO · RIESGO 0</span>
+          <span id="runtime-badge" class="status-pill status-loading" data-i18n="runtimeChecking">Comprobando sistema</span>
+          <label class="language-control" for="language-selector">
+            <span data-i18n="languageLabel">Idioma</span>
+            <select id="language-selector" name="language" data-i18n-aria-label="languageLabel">
+              <option value="es" data-i18n="languageNameEs">Español</option>
+              <option value="en" data-i18n="languageNameEn">English</option>
+              <option value="pt" data-i18n="languageNamePt">Português</option>
+            </select>
+          </label>
+          <button id="refresh-button" class="button button-primary" type="button" data-i18n="refreshNow" data-i18n-title="refreshNow">Actualizar ahora</button>
+        </div>
+      </div>
+
+      <nav class="main-nav" data-i18n-aria-label="navigationLabel" aria-label="Navegación del dashboard">
+        <a href="#overview" data-i18n="navOverview">Resumen</a>
+        <a href="#leaderboard-section" data-i18n="navPerformance">Rendimiento</a>
+        <a href="#analytics-section" data-i18n="navRisk">Riesgo</a>
+        <a href="#models-section" data-i18n="navIntelligence">Inteligencia</a>
+        <a href="#integrity-section" data-i18n="navIntegrity">Integridad</a>
+        <a href="#evidence-section" data-i18n="navProof">Prueba</a>
+        <a href="#debate-section" data-i18n="navWarRoom">Sala de debate</a>
+        <a href="#trades-section" data-i18n="navTrades">Operaciones</a>
+        <a href="#weights-section" data-i18n="navAgents">Agentes</a>
+      </nav>
+
+      <div class="live-strip" aria-live="polite">
+        <span id="connection-status" class="connection-status status-loading"><i></i> <span data-i18n="connectionInitializing">Conectando con el comité</span></span>
+        <span id="scheduler-status" data-i18n="schedulerChecking">Scheduler: comprobando</span>
+        <span id="status" data-i18n="syncing">Sincronizando datos…</span>
+      </div>
+      <span id="language-announcement" class="sr-only" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <main id="overview">
+    <section class="hero-panel" aria-labelledby="overview-title">
+      <div class="chamber-kicker"><span data-i18n="heroKickerLive">01 · SISTEMA EN DIRECTO</span><i></i><span data-i18n="heroKickerFund">FONDO IA SIMULADO</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">VISTA GENERAL</p>
+        <h2 id="overview-title" data-i18n="heroTitle">Capital, exposición y calidad de las decisiones</h2>
+        <p><span data-i18n="heroTextBefore">Los datos se actualizan automáticamente. Todas las posiciones son de </span><strong data-i18n="heroPaperTrading">paper trading</strong><span data-i18n="heroTextAfter">: no se ejecuta ninguna orden real.</span></p>
+      </div>
+      <div id="portfolio-metrics" class="metric-grid" aria-live="polite"></div>
+      <p id="overview-note" class="section-note" data-i18n="overviewLoading">Cargando métricas de cartera…</p>
+    </section>
+
+    <section id="leaderboard-section" aria-labelledby="leaderboard-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="leaderboardEyebrow">RENTA SIMULADA</p>
+          <h2 id="leaderboard-title">Fund Leaderboard</h2>
+        </div>
+        <span id="leaderboard-updated" class="updated-time"></span>
+      </div>
+      <p class="section-description" data-i18n="leaderboardDescription">Evolución del capital de cada desk desde su capital inicial de 10.000 USD.</p>
+      <div class="chart-panel">
+        <div id="chart-state" class="chart-state" data-i18n="chartPreparing">Preparando historial de capital…</div>
+        <div class="chart-wrap"><canvas id="leaderboard-chart" role="img" data-i18n-aria-label="leaderboardDescription" aria-label="Evolución comparada del capital de los desks"></canvas></div>
+      </div>
+      <div class="table-wrap" tabindex="0" data-i18n-aria-label="leaderboardTableLabel" aria-label="Tabla de clasificación de desks">
+        <table>
+          <thead><tr><th data-i18n="rank">Posición</th><th data-i18n="desk">Desk</th><th data-i18n="capital">Capital</th><th data-i18n="winRate">Tasa de acierto</th><th data-i18n="totalPnl">P&amp;L total</th></tr></thead>
+          <tbody id="leaderboard"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="analytics-section" aria-labelledby="analytics-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="analyticsEyebrow">CONTROL DE RIESGO</p>
+          <h2 id="analytics-title" data-i18n="analyticsTitle">Inteligencia de cartera</h2>
+        </div>
+        <span id="analytics-updated" class="updated-time"></span>
+      </div>
+      <p class="section-description" data-i18n="analyticsDescription">Exposición actual, drawdown, objetivos de salida y rendimiento por desk.</p>
+      <div class="table-wrap" tabindex="0" data-i18n-aria-label="analyticsTableLabel" aria-label="Métricas de riesgo por desk">
+        <table>
+          <thead><tr><th data-i18n="desk">Desk</th><th data-i18n="openPositions">Abiertas</th><th data-i18n="openExposure">Exposición</th><th data-i18n="winRate">Tasa de acierto</th><th data-i18n="profitFactor">Factor de beneficio</th><th data-i18n="maxDrawdown">Máx. DD</th><th data-i18n="targets">TP / SL</th></tr></thead>
+          <tbody id="desk-analytics"></tbody>
+        </table>
+      </div>
+      <div class="subsection-heading">
+        <h3 data-i18n="agentLearningTitle">Aprendizaje de los agentes</h3>
+        <p data-i18n="agentLearningDescription">La precisión se calcula solo cuando un trade ya se ha cerrado.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" data-i18n-aria-label="agentsTableLabel" aria-label="Rendimiento de agentes por desk">
+        <table>
+          <thead><tr><th data-i18n="agent">Agente</th><th data-i18n="desk">Desk</th><th data-i18n="accuracy">Precisión</th><th data-i18n="votes">Votos</th><th data-i18n="averageConfidence">Confianza media</th></tr></thead>
+          <tbody id="agent-analytics"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="models-section" aria-labelledby="models-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="modelsEyebrow">DIVERSIDAD DE INFERENCIA</p>
+          <h2 id="models-title" data-i18n="modelsTitle">Huella de modelos</h2>
+        </div>
+        <span id="fingerprint-updated" class="updated-time"></span>
+      </div>
+      <p class="section-description" data-i18n="modelsDescription">Cada polígono representa el comportamiento histórico de un proveedor: sesgo, confianza, acuerdo independiente y calibración.</p>
+      <div id="fingerprint-insight" class="fingerprint-insight" aria-live="polite" data-i18n="fingerprintLoading">Cargando evidencia multi-proveedor…</div>
+      <div class="fingerprint-layout">
+        <div class="radar-panel">
+          <div id="fingerprint-state" class="chart-state" data-i18n="radarPreparing">Preparando huellas de modelos…</div>
+          <div class="chart-wrap"><canvas id="fingerprint-chart" role="img" data-i18n-aria-label="modelsTitle" aria-label="Radar comparativo de huellas por proveedor"></canvas></div>
+        </div>
+        <div class="fingerprint-methodology">
+          <h3 data-i18n="methodologyTitle">Cómo se mide</h3>
+          <p><strong data-i18n="methodologyBias">Sesgo:</strong> <span data-i18n="methodologyBiasText">frecuencia de votos buy o sell.</span></p>
+          <p><strong data-i18n="methodologyAgreement">Acuerdo:</strong> <span data-i18n="methodologyAgreementText">coincidencia con el consenso de la primera ronda.</span></p>
+          <p><strong data-i18n="methodologyCalibration">Calibración:</strong> <span data-i18n="methodologyCalibrationText">cercanía entre confianza declarada y aciertos en trades cerrados.</span></p>
+        </div>
+      </div>
+      <div class="table-wrap" tabindex="0" data-i18n-aria-label="fingerprintsTableLabel" aria-label="Tabla de huellas por proveedor">
+        <table>
+          <thead><tr><th data-i18n="provider">Proveedor</th><th data-i18n="observedModel">Modelo observado</th><th data-i18n="votes">Votos</th><th data-i18n="bull">Alcista</th><th data-i18n="bear">Bajista</th><th data-i18n="confidence">Confianza</th><th data-i18n="agreement">Acuerdo</th><th data-i18n="calibration">Calibración</th></tr></thead>
+          <tbody id="model-fingerprints"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="integrity-section" aria-labelledby="integrity-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="integrityEyebrow">AUDITORÍA CONTRAFACTUAL</p>
+          <h2 id="integrity-title" data-i18n="integrityTitle">Laboratorio de integridad de decisiones</h2>
+        </div>
+        <span id="integrity-updated" class="updated-time"></span>
+      </div>
+      <p class="section-description" data-i18n="integrityDescription">Cada decisión se somete a una prueba de robustez: retiramos un asiento del comité cada vez y recalculamos el voto ponderado para descubrir dependencias ocultas.</p>
+      <div id="integrity-lab" class="integrity-lab" aria-live="polite">
+        <div class="empty-state"><strong data-i18n="integrityLoadingTitle">Preparando auditoría de decisiones…</strong><span data-i18n="integrityLoadingText">El laboratorio analizará el último debate disponible.</span></div>
+      </div>
+    </section>
+
+    <section id="evidence-section" aria-labelledby="evidence-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="evidenceEyebrow">EVIDENCIA CRIPTOGRÁFICA</p>
+          <h2 id="evidence-title" data-i18n="evidenceTitle">Libro de pruebas</h2>
+        </div>
+        <span id="evidence-updated" class="updated-time"></span>
+      </div>
+      <p class="section-description" data-i18n="evidenceDescription">Cada debate conserva el snapshot que lo originó —datos, votos, riesgo y resultado— y genera un recibo SHA-256 verificable públicamente.</p>
+      <div id="evidence-ledger" class="evidence-ledger" aria-live="polite">
+        <div class="empty-state"><strong data-i18n="evidenceLoadingTitle">Preparando recibos de evidencia…</strong><span data-i18n="evidenceLoadingText">El ledger comprobará el último debate registrado.</span></div>
+      </div>
+    </section>
+
+    <section id="debate-section" aria-labelledby="debate-title">
+      <div class="section-heading section-heading-controls">
+        <div>
+          <p class="eyebrow" data-i18n="debateEyebrow">TRAZABILIDAD</p>
+          <h2 id="debate-title" data-i18n="debateTitle">Último debate</h2>
+        </div>
+        <div class="section-controls">
+          <label for="desk-filter" data-i18n="deskFilterLabel">Desk</label>
+          <select id="desk-filter" name="desk-filter">
+            <option value="" data-i18n="allDesks">Todos los desks</option>
+            <option value="Crypto Desk">Crypto Desk</option>
+            <option value="Commodities Desk">Commodities Desk</option>
+            <option value="Macro Desk">Macro Desk</option>
+          </select>
+          <span id="debate-meta" class="updated-time"></span>
+        </div>
+      </div>
+      <p id="debate-notice" class="section-description" data-i18n="debateNotice">Cinco agentes, proveedores distintos y dos rondas de deliberación trazable.</p>
+      <div id="agreement-summary" class="agreement-summary hidden" aria-live="polite"></div>
+      <div id="rounds" class="war-room" aria-live="polite"></div>
+      <article id="chairman" class="chairman chairman-pinned hidden"></article>
+    </section>
+
+    <section id="trades-section" aria-labelledby="trades-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="tradesEyebrow">OPERACIONES SIMULADAS</p>
+          <h2 id="trades-title" data-i18n="tradesTitle">Historial de operaciones</h2>
+        </div>
+        <span id="trades-summary" class="updated-time"></span>
+      </div>
+      <p class="section-description" data-i18n="tradesDescription">Las posiciones se crean únicamente después de consenso, validación de riesgo y decisión del chairman.</p>
+      <div class="table-wrap" tabindex="0" data-i18n-aria-label="tradesTableLabel" aria-label="Historial de operaciones simuladas">
+        <table>
+          <thead><tr><th data-i18n="date">Fecha</th><th data-i18n="desk">Desk</th><th data-i18n="ticker">Ticker</th><th data-i18n="entry">Entrada</th><th data-i18n="exits">SL / TP</th><th data-i18n="pnl">P&amp;L</th><th data-i18n="result">Resultado</th><th data-i18n="status">Estado</th></tr></thead>
+          <tbody id="trades"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="weights-section" aria-labelledby="weights-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="weightsEyebrow">APRENDIZAJE ADAPTATIVO</p>
+          <h2 id="weights-title" data-i18n="weightsTitle">Pesos actuales de los agentes</h2>
+        </div>
+      </div>
+      <p class="section-description" data-i18n="weightsDescription">El peso aumenta o disminuye tras evaluar operaciones cerradas. El rango permitido es 0,20–2,00.</p>
+      <div id="weights" class="weight-groups" aria-live="polite"></div>
+    </section>
+
+    <section class="methodology-panel" aria-labelledby="methodology-title">
+      <div>
+        <p class="eyebrow" data-i18n="methodologyEyebrow">CÓMO FUNCIONA</p>
+        <h2 id="methodology-title" data-i18n="methodologyMainTitle">Un fondo simulado, no una promesa de rentabilidad</h2>
+      </div>
+      <ol class="methodology-list">
+        <li><strong data-i18n="methodologyDebate">Debate:</strong> <span data-i18n="methodologyDebateText">cinco agentes analizan mercado y contexto en dos rondas.</span></li>
+        <li><strong data-i18n="methodologyRisk">Riesgo:</strong> <span data-i18n="methodologyRiskText">el chairman y los límites de cartera pueden bloquear una entrada.</span></li>
+        <li><strong data-i18n="methodologyLearning">Aprendizaje:</strong> <span data-i18n="methodologyLearningText">los pesos se recalibran cuando el resultado ya es verificable.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footerDisclaimer">Datos de mercado para simulación. No constituye asesoramiento financiero ni ejecuta operaciones reales.</p>
+    <p class="footer-mark" data-i18n="footerMark">THE COMMITTEE · INTELIGENCIA DE DECISIONES · PROTOCOLO SIN COSTE</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.js" async></script>
+  <script src="/i18n.js?v=20260715-i18n2" defer></script>
+  <script src="/dashboard.js?v=20260715-i18n2" defer></script>
+</body>
+</html>

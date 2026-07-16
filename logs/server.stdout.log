@@ -1,0 +1,8 @@
+[2026-07-15T22:54:59.513Z] [INFO] Índices de MongoDB verificados.
+[2026-07-15T22:54:59.584Z] [INFO] Scheduler iniciado {"desks":3,"selfCorrectionCron":"0 * * * *"}
+[2026-07-15T22:54:59.587Z] [INFO] The Committee escuchando en el puerto 3000
+[2026-07-15T23:00:01.621Z] [WARN] Se activa el respaldo local determinista de inferencia. {"provider":"groq","reason":"ZERO_COST_MODE=true bloquea la inferencia remota."}
+[2026-07-15T23:00:01.624Z] [WARN] Se activa el respaldo local determinista de inferencia. {"provider":"mistral","reason":"ZERO_COST_MODE=true bloquea la inferencia remota."}
+[2026-07-15T23:00:01.625Z] [WARN] Se activa el respaldo local determinista de inferencia. {"provider":"gemini","reason":"ZERO_COST_MODE=true bloquea la inferencia remota."}
+[2026-07-15T23:00:01.625Z] [WARN] Se activa el respaldo local determinista de inferencia. {"provider":"cerebras","reason":"ZERO_COST_MODE=true bloquea la inferencia remota."}
+[2026-07-15T23:00:01.625Z] [WARN] Se activa el respaldo local determinista de inferencia. {"provider":"github","reason":"ZERO_COST_MODE=true bloquea la inferencia remota."}
